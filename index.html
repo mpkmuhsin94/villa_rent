@@ -8,22 +8,22 @@
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #eef2f6;
       --surface: #ffffff;
       --ink: #0f172a;
       --muted: #64748b;
-      --brand: #1e40af;
+      --brand: #1e3a8a;
       --brand-soft: #eff6ff;
       --accent: #2563eb;
       --ok: #059669;
       --wa: #16a34a;
       --danger: #dc2626;
       --line: #cbd5e1;
-      --radius: 14px;
+      --radius: 16px;
     }
     * { box-sizing: border-box; font-family: 'Anek Latin', sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--ink); padding: 14px 12px 48px; }
-    .wrap { max-width: 580px; margin: 0 auto; }
+    body { margin: 0; background: var(--bg); color: var(--ink); padding: 16px 12px 52px; }
+    .wrap { max-width: 700px; margin: 0 auto; }
 
     /* Password Lock Screen */
     #lockScreen {
@@ -57,19 +57,19 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 12px 16px;
-      margin-bottom: 14px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
-    .brand-title { font-weight: 700; font-size: 1rem; color: var(--ink); }
-    .brand-sub { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+    .brand-title { font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
     .menu-btn {
       width: auto;
-      padding: 8px 14px;
-      background: var(--brand);
+      padding: 9px 16px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
       color: #fff;
       border-radius: 10px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
     }
 
     .drawer-backdrop {
@@ -85,7 +85,7 @@
       top: 0;
       right: 0;
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
       height: 100vh;
       background: var(--bg);
       z-index: 201;
@@ -128,9 +128,9 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
     }
     .card-head {
       display: flex;
@@ -139,21 +139,21 @@
       margin-bottom: 14px;
       gap: 8px;
     }
-    h2, h3 { margin: 0; font-size: 1.12rem; font-weight: 700; }
+    h2, h3 { margin: 0; font-size: 1.15rem; font-weight: 700; }
     .badge {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
       background: var(--brand-soft);
       color: var(--brand);
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .field { margin-bottom: 10px; }
-    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .field { margin-bottom: 11px; }
+    label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     input, select {
       width: 100%;
       padding: 10px 12px;
@@ -168,36 +168,27 @@
 
     button {
       width: 100%;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border: none;
-      border-radius: 10px;
-      font-size: 0.92rem;
+      border-radius: 11px;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
-    .btn-primary { background: var(--accent); color: #fff; margin-top: 6px; }
+    .btn-primary { background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; margin-top: 6px; }
     .btn-secondary { background: #0f172a; color: #fff; margin-top: 8px; }
-    .btn-wa { background: var(--wa); color: #fff; margin-top: 12px; }
-    .btn-img { background: var(--ok); color: #fff; }
+    .btn-wa { background: linear-gradient(135deg, #15803d, #16a34a); color: #fff; margin-top: 14px; }
+    .btn-img { background: linear-gradient(135deg, #047857, #059669); color: #fff; }
     .btn-print { background: #fff; color: var(--ink); border: 1.5px solid var(--ink); }
-    .btn-pay { background: var(--brand); color: #fff; padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
-    .btn-view { background: #e2e8f0; color: var(--ink); padding: 5px 8px; font-size: 0.75rem; border-radius: 7px; }
+    .btn-pay { background: var(--brand); color: #fff; padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; width: auto; }
+    .btn-view { background: #e2e8f0; color: var(--ink); padding: 5px 8px; font-size: 0.75rem; border-radius: 7px; width: auto; }
     .btn-edit { background: #dbeafe; color: var(--brand); padding: 5px 7px; font-size: 0.74rem; border-radius: 7px; width: auto; }
     .btn-del { background: #fee2e2; color: var(--danger); padding: 5px 7px; font-size: 0.74rem; border-radius: 7px; width: auto; }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-
-    /* Quick Share Action Banner after Save as Image */
-    .img-share-banner {
-      display: none;
-      margin-top: 10px;
-      background: #f0fdf4;
-      border: 1px solid #86efac;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
-    }
-    .img-share-banner.show { display: block; }
-    .img-share-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 
     /* Summary Grid */
     .sum-grid {
@@ -216,52 +207,100 @@
     .sum-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
     .sum-val { font-size: 1.05rem; font-weight: 700; color: var(--ink); margin-top: 2px; }
 
-    /* Modern Bill Template */
+    /* Bigger & Stylish Bill Template (Keep font sizes comfortable) */
     #billBox {
-      background: #ffffff;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2.5px solid #0f172a;
+      border-radius: 14px;
+      overflow: hidden;
+      padding: 14px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+    .bill-frame {
       border: 2px solid #0f172a;
       border-radius: 10px;
       overflow: hidden;
+      background: #ffffff;
     }
     .bill-topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: linear-gradient(90deg, #dbeafe 0%, #eff6ff 50%, #dbeafe 100%);
-      border-bottom: 1.5px solid #0f172a;
+      background: linear-gradient(90deg, #eff6ff 0%, #dbeafe 50%, #eff6ff 100%);
+      border-bottom: 2px solid #0f172a;
       padding: 6px 12px;
-      font-size: 0.8rem;
+      color: #1e3a8a;
+    }
+    .mini-brand {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #334155;
+    }
+    .mini-brand-ar {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+    }
+    .banner-center {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
       font-weight: 700;
       color: #0f172a;
     }
-    .ar-text { font-family: 'Noto Naskh Arabic', serif; font-size: 0.92rem; }
 
     .bill-meta {
       display: grid;
-      grid-template-columns: 1.15fr 1.55fr;
-      border-bottom: 1.5px solid #0f172a;
+      grid-template-columns: 1.25fr 1.45fr;
+      border-bottom: 2px solid #0f172a;
+      min-height: 78px;
     }
     .bill-meta-left {
-      border-right: 1.5px solid #0f172a;
-      font-size: 0.88rem;
-      font-weight: 700;
+      border-right: 2px solid #0f172a;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
     }
     .meta-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 6px 10px;
+      display: grid;
+      grid-template-columns: 95px 1fr;
+      align-items: center;
       background: #f8fafc;
     }
-    .meta-row:first-child { border-bottom: 1px solid #0f172a; }
+    .meta-row:first-child { border-bottom: 1.5px solid #0f172a; }
+    .meta-lbl {
+      padding: 8px 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: #1e3a8a;
+      background: #eff6ff;
+      border-right: 1px solid #cbd5e1;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+    .meta-val-center {
+      padding: 8px 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #0f172a;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
     .bill-meta-right {
-      background: #1d4ed8;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 8px 10px;
+      gap: 8px;
+      padding: 12px 14px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       text-align: center;
     }
 
@@ -270,29 +309,41 @@
       width: 100%;
       border-collapse: collapse;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
     }
     table.btable th, table.btable td, table.rtable th, table.rtable td, table.htable th, table.htable td {
       border: 1px solid #0f172a;
-      padding: 7px 5px;
+      padding: 10px 7px;
     }
     table.btable th, table.rtable th, table.htable th {
-      background: #f1f5f9;
+      background: #e2e8f0;
+      color: #0f172a;
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
     }
     .col-item {
       text-align: left !important;
-      padding-left: 10px !important;
+      padding-left: 12px !important;
       font-weight: 700;
       color: #1e3a8a;
-      background: #fafcff;
+      background: #f8fafc;
+    }
+    .item-flex {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
     }
     .row-grand td {
-      background: #e0e7ff;
+      background: linear-gradient(90deg, #dbeafe 0%, #e0e7ff 100%);
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 1.02rem;
       color: #0f172a;
+      padding: 12px 8px;
       border-top: 2px solid #0f172a;
     }
     .note-box {
@@ -309,7 +360,7 @@
       body { padding: 0; background: #fff; }
       body * { visibility: hidden; }
       #billBox, #billBox * { visibility: visible; }
-      #billBox { position: fixed; left: 0; top: 0; width: 100%; border-radius: 0; }
+      #billBox { position: fixed; left: 0; top: 0; width: 100%; border-radius: 0; box-shadow: none; }
     }
   </style>
 </head>
@@ -354,7 +405,7 @@
         </div>
         <div class="field">
           <label>Date Filter (Optional)</label>
-          <input type="text" id="sumDateFilter" placeholder="e.g. 04/12/2026" onchange="fetchMonthlySummary()" />
+          <input type="text" id="sumDateFilter" placeholder="e.g. 01/12/2026" onchange="fetchMonthlySummary()" />
         </div>
       </div>
       <div class="sum-grid">
@@ -471,8 +522,8 @@
     <!-- Top Header with Menu Button -->
     <div class="topbar">
       <div>
-        <div class="brand-title">Bilal Kasi Billing</div>
-        <div class="brand-sub">Rent + Electricity (0.32 AED/unit)</div>
+        <div class="brand-title">Villa Rent & Utility Billing</div>
+        <div class="brand-sub">Electricity Rate: 0.32 AED / Unit</div>
       </div>
       <button class="menu-btn" onclick="openMenu()">☰ Menu</button>
     </div>
@@ -494,8 +545,12 @@
           <select id="roomSelect"></select>
         </div>
         <div class="field">
-          <label>Bill Date</label>
-          <input type="text" id="dateInput" value="04/12/2026" />
+          <label>Select Month (Auto 1st Date)</label>
+          <input type="month" id="monthPicker" />
+        </div>
+        <div class="field">
+          <label>Bill Date (1st of Month)</label>
+          <input type="text" id="dateInput" value="01/12/2026" />
         </div>
         <div class="field">
           <label>Monthly Rent (AED)</label>
@@ -505,7 +560,7 @@
           <label>Old Reading (Auto from Sheet)</label>
           <input type="number" id="oldReading" value="0" />
         </div>
-        <div class="field">
+        <div class="field" style="grid-column: span 2;">
           <label>New Reading</label>
           <input type="number" id="newReading" placeholder="Enter meter reading" />
         </div>
@@ -534,52 +589,71 @@
       <button class="btn-primary" id="saveBillBtn">Save Bill & Update Next Old Reading</button>
     </div>
 
-    <!-- Live Bill Preview -->
+    <!-- Bigger & Stylish Live Bill Preview -->
     <div class="card">
       <div id="billBox">
-        <div class="bill-topbar">
-          <span>Bilal Kasi</span>
-          <span>✦ RENT + ELECTRICITY ✦</span>
-          <span class="ar-text">بلال كاسي</span>
-        </div>
-
-        <div class="bill-meta">
-          <div class="bill-meta-left">
-            <div class="meta-row"><span>Villa no.</span><span id="pVilla">-</span></div>
-            <div class="meta-row"><span>Room No.</span><span id="pRoom">-</span></div>
+        <div class="bill-frame">
+          <div class="bill-topbar">
+            <span class="mini-brand">Bilal Kasi</span>
+            <span class="banner-center">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#1e3a8a" stroke-width="2.2">
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+              </svg>
+              ✦ RENT + ELECTRICITY ✦
+            </span>
+            <span class="mini-brand-ar">بلال كاسي</span>
           </div>
-          <div class="bill-meta-right">
-            Date : <span id="pDate">04/12/2026</span>
+
+          <div class="bill-meta">
+            <div class="bill-meta-left">
+              <div class="meta-row">
+                <span class="meta-lbl">Villa no.</span>
+                <span class="meta-val-center" id="pVilla">-</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-lbl">Room No.</span>
+                <span class="meta-val-center" id="pRoom">-</span>
+              </div>
+            </div>
+            <div class="bill-meta-right">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span>Date : <span id="pDate">01/12/2026</span></span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="btable">
+              <thead>
+                <tr>
+                  <th style="width: 34%;">ITEM</th>
+                  <th style="width: 16%;">NEW</th>
+                  <th style="width: 16%;">OLD</th>
+                  <th style="width: 14%;">UNIT</th>
+                  <th style="width: 20%;">AMOUNT</th>
+                </tr>
+              </thead>
+              <tbody id="billRowsBody"></tbody>
+            </table>
           </div>
         </div>
-
-        <table class="btable">
-          <thead>
-            <tr>
-              <th style="width: 32%;">ITEM</th>
-              <th style="width: 17%;">NEW</th>
-              <th style="width: 17%;">OLD</th>
-              <th style="width: 14%;">UNIT</th>
-              <th style="width: 20%;">AMOUNT</th>
-            </tr>
-          </thead>
-          <tbody id="billRowsBody"></tbody>
-        </table>
       </div>
 
-      <button class="btn-wa" id="waShareBtn">Share Bill Text on WhatsApp</button>
+      <!-- Single WhatsApp Share Button with Icon -->
+      <button class="btn-wa" id="shareWaBtn">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.02c-.24.68-1.41 1.3-1.94 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.32-1.73-.64-3.05-1.32-5.04-4.39-5.19-4.59-.15-.2-1.24-1.65-1.24-3.15 0-1.5.79-2.24 1.07-2.54.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.84 2.08.99.3.15.5.23.58.36.08.13.08.76-.16 1.44z"/>
+        </svg>
+        <span>Share to WhatsApp</span>
+      </button>
+
       <div class="btn-row">
         <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
         <button class="btn-img" id="saveImgBtn">Save as Image</button>
-      </div>
-
-      <!-- Quick Share Action after Image Download -->
-      <div class="img-share-banner" id="imgShareBanner">
-        <div id="imgStatusText">Image saved to device.</div>
-        <div class="img-share-actions">
-          <button class="btn-wa" style="margin-top:0; padding:8px; font-size:0.82rem;" id="quickWaAfterImg">Open WhatsApp</button>
-          <button class="btn-view" style="padding:8px; font-size:0.82rem;" onclick="document.getElementById('imgShareBanner').classList.remove('show')">Dismiss</button>
-        </div>
       </div>
     </div>
 
@@ -613,15 +687,28 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby0JW7VmAuquMbIIgvmTIyC_5Y4DcS2Vd-ZS58lQuozsiOAhrcRYErhZ3DdsWGXGvin/exec";
     const UNIT_RATE = 0.32;
-    const APP_PIN = "4961";
+    const APP_PIN = "1234";
 
     let rooms = [
       { villa: "47", room: "1", rent: 1250, defaultWifi: 50, defaultWater: 0, lastReading: 14541 }
     ];
     let currentRoomHistory = [];
     let editingRoomKey = null;
-    let lastCapturedBlob = null;
-    let lastCapturedFileName = "";
+
+    // Initialize Month Picker & 1st Date (Default: 01/12/2026)
+    const monthPickerEl = document.getElementById("monthPicker");
+    const dateInputEl = document.getElementById("dateInput");
+    monthPickerEl.value = "2026-12";
+
+    function applyFirstDateFromMonthPicker() {
+      const val = monthPickerEl.value; // YYYY-MM
+      if (!val || !val.includes("-")) return;
+      const [year, month] = val.split("-");
+      dateInputEl.value = `01/${month}/${year}`;
+      renderBillPreview();
+    }
+
+    monthPickerEl.addEventListener("change", applyFirstDateFromMonthPicker);
 
     // PIN Lock
     function checkPin() {
@@ -668,7 +755,7 @@
     function getBillData() {
       const villa = document.getElementById("villaSelect").value || "";
       const room = document.getElementById("roomSelect").value || "";
-      const date = document.getElementById("dateInput").value || "";
+      const date = dateInputEl.value || "";
       const oldR = Number(document.getElementById("oldReading").value) || 0;
       const newR = Number(document.getElementById("newReading").value) || 0;
       const rent = Number(document.getElementById("rentInput").value) || 0;
@@ -684,6 +771,15 @@
       return { villa, room, date, oldR, newR, hasMeter, units, elecAmt, rent, water, wifi, oldBal, grandTotal };
     }
 
+    const ICONS = {
+      elec: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+      water: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
+      wifi: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>`,
+      rent: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+      bal: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>`,
+      total: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#1e3a8a" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`
+    };
+
     function renderBillPreview() {
       const d = getBillData();
       document.getElementById("elecCalc").value = `${d.units} units = ${d.elecAmt} AED`;
@@ -693,19 +789,65 @@
 
       let rowsHtml = "";
       if (d.elecAmt > 0) {
-        rowsHtml += `<tr><td class="col-item">ELECTRICITY</td><td>${d.newR}</td><td>${d.oldR}</td><td>${d.units}</td><td>${d.elecAmt}</td></tr>`;
+        rowsHtml += `
+          <tr>
+            <td class="col-item"><span class="item-flex">${ICONS.elec}<span>ELECTRICITY</span></span></td>
+            <td>${d.newR}</td>
+            <td>${d.oldR}</td>
+            <td>${d.units}</td>
+            <td>${d.elecAmt}</td>
+          </tr>
+        `;
       }
       if (d.water > 0) {
-        rowsHtml += `<tr><td class="col-item">WATER</td><td></td><td></td><td></td><td>${d.water}</td></tr>`;
+        rowsHtml += `
+          <tr>
+            <td class="col-item"><span class="item-flex">${ICONS.water}<span>WATER</span></span></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>${d.water}</td>
+          </tr>
+        `;
       }
       if (d.wifi > 0) {
-        rowsHtml += `<tr><td class="col-item">WIFI</td><td></td><td></td><td></td><td>${d.wifi}</td></tr>`;
+        rowsHtml += `
+          <tr>
+            <td class="col-item"><span class="item-flex">${ICONS.wifi}<span>WIFI</span></span></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>${d.wifi}</td>
+          </tr>
+        `;
       }
-      rowsHtml += `<tr><td class="col-item">MONTHLY RENT</td><td>${d.rent > 0 ? d.rent : ""}</td><td></td><td></td><td>${d.rent > 0 ? d.rent : ""}</td></tr>`;
+      // When only Monthly Rent is present, NEW / OLD / UNIT stay blank cleanly
+      rowsHtml += `
+        <tr>
+          <td class="col-item"><span class="item-flex">${ICONS.rent}<span>MONTHLY RENT</span></span></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>${d.rent > 0 ? d.rent : ""}</td>
+        </tr>
+      `;
       if (d.oldBal > 0) {
-        rowsHtml += `<tr><td class="col-item">OLD BALANCE</td><td></td><td>${d.oldBal}</td><td></td><td>${d.oldBal}</td></tr>`;
+        rowsHtml += `
+          <tr>
+            <td class="col-item"><span class="item-flex">${ICONS.bal}<span>OLD BALANCE</span></span></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>${d.oldBal}</td>
+          </tr>
+        `;
       }
-      rowsHtml += `<tr class="row-grand"><td class="col-item" colspan="2">GRAND TOTAL</td><td colspan="3">AED : ${d.grandTotal}/-</td></tr>`;
+      rowsHtml += `
+        <tr class="row-grand">
+          <td class="col-item" colspan="2"><span class="item-flex">${ICONS.total}<span>GRAND TOTAL</span></span></td>
+          <td colspan="3">AED : ${d.grandTotal}/-</td>
+        </tr>
+      `;
 
       document.getElementById("billRowsBody").innerHTML = rowsHtml;
     }
@@ -718,7 +860,6 @@
         vSel.value = preferredVilla;
       }
 
-      // Also update Villa Filter in Monthly Summary
       const sumFilter = document.getElementById("sumVillaFilter");
       const prevFilter = sumFilter.value || "ALL";
       sumFilter.innerHTML = `<option value="ALL">All Villas</option>` + uniqueVillas.map(v => `<option value="${v}">Villa ${v}</option>`).join("");
@@ -757,7 +898,6 @@
       loadRoomHistory(v, r);
     }
 
-    // Monthly Summary with Villa & Date Filter
     async function fetchMonthlySummary() {
       const villa = document.getElementById("sumVillaFilter").value || "ALL";
       const month = document.getElementById("sumDateFilter").value.trim();
@@ -778,7 +918,6 @@
       }
     }
 
-    // Edit & Delete Room Management
     function renderManageRoomsList() {
       const tbody = document.getElementById("roomListRows");
       if (!rooms.length) {
@@ -884,7 +1023,6 @@
       }
     }
 
-    // Room History
     async function loadRoomHistory(villa, room) {
       const tbody = document.getElementById("historyRows");
       if (!villa || !room) {
@@ -931,7 +1069,7 @@
     function loadHistoryBill(index) {
       const item = currentRoomHistory[index];
       if (!item) return;
-      document.getElementById("dateInput").value = item.month;
+      dateInputEl.value = item.month;
       document.getElementById("oldReading").value = item.oldReading;
       document.getElementById("newReading").value = item.newReading > 0 ? item.newReading : "";
       document.getElementById("rentInput").value = item.rent;
@@ -999,7 +1137,7 @@
             action: "recordPayment",
             villa,
             room,
-            month: document.getElementById("dateInput").value,
+            month: dateInputEl.value,
             paidAmount
           })
         });
@@ -1052,62 +1190,52 @@
       }
     });
 
-    document.getElementById("waShareBtn").addEventListener("click", () => {
-      const d = getBillData();
-      const lines = [
-        `*Bilal Kasi | بلال كاسي*`,
-        `*RENT + ELECTRICITY BILL*`,
-        `Villa No: *${d.villa}* | Room No: *${d.room}*`,
-        `Date: *${d.date}*`,
-        `----------------------`
-      ];
-      if (d.elecAmt > 0) lines.push(`Electricity (${d.units}u): *${d.elecAmt} AED*`);
-      if (d.water > 0) lines.push(`Water: *${d.water} AED*`);
-      if (d.wifi > 0) lines.push(`WiFi: *${d.wifi} AED*`);
-      lines.push(`Monthly Rent: *${d.rent} AED*`);
-      if (d.oldBal > 0) lines.push(`Old Balance: *${d.oldBal} AED*`);
-      lines.push(`----------------------`);
-      lines.push(`*GRAND TOTAL: AED ${d.grandTotal}/-*`);
-
-      window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
-    });
-
-    // Save as Image + Quick WhatsApp Share Banner
-    document.getElementById("saveImgBtn").addEventListener("click", async () => {
-      const d = getBillData();
+    async function captureBillCanvas() {
       const box = document.getElementById("billBox");
+      return await html2canvas(box, { scale: 2, backgroundColor: "#ffffff" });
+    }
+
+    // Share to WhatsApp: downloads/shares bill image + opens WhatsApp with 'Bill - Villa X, Room Y'
+    document.getElementById("shareWaBtn").addEventListener("click", async () => {
+      const d = getBillData();
+      const shareText = `Bill - Villa ${d.villa}, Room ${d.room}`;
       const safeDate = d.date.replace(/\//g, "-");
-      const fileName = `BilalKasi_V${d.villa}_R${d.room}_${safeDate}.png`;
+      const fileName = `Bill_Villa_${d.villa}_Room_${d.room}_${safeDate}.png`;
 
-      const canvas = await html2canvas(box, { scale: 2, backgroundColor: "#ffffff" });
-      lastCapturedFileName = fileName;
-      lastCapturedBlob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+      const canvas = await captureBillCanvas();
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
 
+      // Download image so user always has the image ready
       const link = document.createElement("a");
       link.download = fileName;
       link.href = canvas.toDataURL("image/png");
       link.click();
 
-      document.getElementById("imgStatusText").innerText = `Saved "${fileName}". Ready to share on WhatsApp:`;
-      document.getElementById("imgShareBanner").classList.add("show");
-    });
-
-    document.getElementById("quickWaAfterImg").addEventListener("click", async () => {
-      const d = getBillData();
-      const caption = `Bill — Villa ${d.villa}, Room ${d.room} (${d.date}) | Grand Total: AED ${d.grandTotal}/-`;
-
-      if (lastCapturedBlob && navigator.canShare) {
-        const file = new File([lastCapturedBlob], lastCapturedFileName || "bill.png", { type: "image/png" });
+      // If browser supports native file sharing (e.g. mobile/modern browsers), share image + text
+      if (blob && navigator.canShare) {
+        const file = new File([blob], fileName, { type: "image/png" });
         if (navigator.canShare({ files: [file] })) {
           try {
-            await navigator.share({ files: [file], text: caption });
+            await navigator.share({ files: [file], text: shareText });
             return;
           } catch (err) {
-            // Fallback to WhatsApp web/app link if user cancels or browser blocks file share
+            // Fallback to WhatsApp link with exact text
           }
         }
       }
-      window.open(`https://wa.me/?text=${encodeURIComponent(caption)}`, "_blank");
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
+    });
+
+    document.getElementById("saveImgBtn").addEventListener("click", async () => {
+      const d = getBillData();
+      const safeDate = d.date.replace(/\//g, "-");
+      const fileName = `Bill_Villa_${d.villa}_Room_${d.room}_${safeDate}.png`;
+      const canvas = await captureBillCanvas();
+      const link = document.createElement("a");
+      link.download = fileName;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
     });
 
     document.getElementById("villaSelect").addEventListener("change", () => populateRoomDropdown());
