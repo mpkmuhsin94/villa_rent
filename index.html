@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1e3a8a" />
   <title>Bilal Kasi — Villa Rent & Utility Billing</title>
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Naskh+Arabic:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     :root {
@@ -22,7 +22,8 @@
       --line: #cbd5e1;
       --radius: 14px;
 
-      /* User-selected theme variables (manual via color picker) */
+      /* User-selected theme & font variables (controlled inside Menu -> Style) */
+      --bill-font: 'Atkinson Hyperlegible', 'Anek Latin', sans-serif;
       --m-accent: #4d7c0f;
       --m-soft: #ecfccb;
       --m-header: #f7fee7;
@@ -152,15 +153,15 @@
     }
     .tab-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       margin-bottom: 14px;
     }
     .tab-btn {
-      padding: 9px 6px;
+      padding: 9px 4px;
       background: #e2e8f0;
       color: var(--ink);
-      font-size: clamp(0.86rem, 3.4vw, 0.96rem);
+      font-size: clamp(0.8rem, 3vw, 0.9rem);
       font-weight: 700;
     }
     .tab-btn.active {
@@ -229,7 +230,7 @@
     input:focus, select:focus { outline: none; border-color: var(--accent); }
     input[readonly] { background: #f8fafc; font-weight: 700; color: var(--brand); }
 
-    /* Color Picker Bar */
+    /* Style Controls inside Menu */
     .color-bar {
       display: flex;
       align-items: center;
@@ -238,19 +239,19 @@
       background: #f8fafc;
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 8px 12px;
-      margin-bottom: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
     }
     .color-swatch {
       width: auto;
-      padding: 7px 12px;
+      padding: 8px 14px;
       border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #0f172a;
       border: 1.5px solid #94a3b8;
     }
-    .color-swatch.active {
+    .color-swatch.active, .font-choice.active {
       outline: 2.5px solid #0f172a;
       outline-offset: 1px;
     }
@@ -258,17 +259,34 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-left: auto;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--muted);
     }
     input[type="color"] {
-      width: 40px;
-      height: 36px;
+      width: 44px;
+      height: 38px;
       padding: 2px;
       border-radius: 8px;
       cursor: pointer;
+    }
+    .font-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .font-choice {
+      padding: 12px 10px;
+      background: #f8fafc;
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .font-choice.active {
+      background: #eff6ff;
+      border-color: var(--brand);
     }
 
     button {
@@ -324,6 +342,9 @@
       max-width: 100%;
       overflow: hidden;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+    #billBox, #billBox *:not(.mini-brand-ar):not(.date-ar) {
+      font-family: var(--bill-font);
     }
     .bill-frame {
       border: 1.8px solid var(--m-accent);
@@ -480,7 +501,6 @@
       padding: 14px 10px;
       border-top: 1.8px solid var(--m-accent);
     }
-    /* Grand Total Amount 50% larger */
     .grand-amt-big {
       font-weight: 800 !important;
       font-size: clamp(1.75rem, 6.8vw, 2.2rem) !important;
@@ -534,6 +554,7 @@
       <button class="tab-btn active" id="tabSummaryBtn" onclick="switchMenuTab('summary')">Summary</button>
       <button class="tab-btn" id="tabTrackerBtn" onclick="switchMenuTab('tracker')">Ledger</button>
       <button class="tab-btn" id="tabRoomsBtn" onclick="switchMenuTab('rooms')">Rooms</button>
+      <button class="tab-btn" id="tabStyleBtn" onclick="switchMenuTab('style')">Style</button>
     </div>
 
     <!-- Tab 1: Monthly Summary + Villa Filter -->
@@ -576,7 +597,7 @@
       </div>
     </div>
 
-    <!-- Tab 2: Ledger & Recorded Payments (No Balance Due shown) -->
+    <!-- Tab 2: Ledger & Recorded Payments -->
     <div class="card" id="panelTracker" style="display: none;">
       <div class="card-head">
         <h3>Billed & Recorded Paid</h3>
@@ -660,6 +681,37 @@
         </div>
       </div>
     </div>
+
+    <!-- Tab 4: Bill Color & Font Selection -->
+    <div class="card" id="panelStyle" style="display: none;">
+      <div class="card-head">
+        <h3>Bill Color & Font</h3>
+        <span class="badge">Customize</span>
+      </div>
+
+      <label>Select Bill Color Theme</label>
+      <div class="color-bar">
+        <button type="button" class="color-swatch active" id="swatchLime" style="background:#ecfccb;" onclick="selectPresetTheme('lime')">Lime</button>
+        <button type="button" class="color-swatch" id="swatchCream" style="background:#fef3c7;" onclick="selectPresetTheme('cream')">Cream</button>
+        <button type="button" class="color-swatch" id="swatchSky" style="background:#e0f2fe;" onclick="selectPresetTheme('sky')">Sky</button>
+        <label class="custom-color-wrap" style="margin-bottom:0;">
+          <span>Custom:</span>
+          <input type="color" id="customColorPicker" value="#ecfccb" />
+        </label>
+      </div>
+
+      <label>Select Bill Font</label>
+      <div class="font-grid">
+        <button type="button" class="font-choice active" id="fontAtkinsonBtn" style="font-family:'Atkinson Hyperlegible', sans-serif;" onclick="selectBillFont('atkinson')">
+          <span>Atkinson</span>
+          <span style="font-size:0.78rem; color:#475569;">Clear & Tall</span>
+        </button>
+        <button type="button" class="font-choice" id="fontJakartaBtn" style="font-family:'Plus Jakarta Sans', sans-serif;" onclick="selectBillFont('jakarta')">
+          <span>Plus Jakarta</span>
+          <span style="font-size:0.78rem; color:#475569;">Modern & Bold</span>
+        </button>
+      </div>
+    </div>
   </aside>
 
   <div class="wrap">
@@ -687,17 +739,6 @@
       <div class="card-head">
         <h2>Single Bill Entry</h2>
         <span class="badge">0.32 AED / Unit</span>
-      </div>
-
-      <!-- Manual Color Picker (No auto-change on month) -->
-      <div class="color-bar">
-        <button type="button" class="color-swatch active" id="swatchLime" style="background:#ecfccb;" onclick="selectPresetTheme('lime')">Lime</button>
-        <button type="button" class="color-swatch" id="swatchCream" style="background:#fef3c7;" onclick="selectPresetTheme('cream')">Cream</button>
-        <button type="button" class="color-swatch" id="swatchSky" style="background:#e0f2fe;" onclick="selectPresetTheme('sky')">Sky</button>
-        <label class="custom-color-wrap" style="margin-bottom:0;">
-          <span>Color Picker:</span>
-          <input type="color" id="customColorPicker" value="#ecfccb" />
-        </label>
       </div>
 
       <div class="grid-2">
@@ -857,6 +898,11 @@
       sky:   { accent: "#0369a1", soft: "#e0f2fe", header: "#f0f9ff", grand: "#e0f2fe", btnId: "swatchSky" }
     };
 
+    const BILL_FONTS = {
+      atkinson: { stack: "'Atkinson Hyperlegible', 'Anek Latin', sans-serif", btnId: "fontAtkinsonBtn" },
+      jakarta:  { stack: "'Plus Jakarta Sans', 'Anek Latin', sans-serif", btnId: "fontJakartaBtn" }
+    };
+
     let rooms = [
       { villa: "33", room: "1", rent: 1150, defaultWifi: 0, defaultWater: 0, lastReading: 42785 }
     ];
@@ -886,17 +932,29 @@
       applyThemeColors(t.accent, t.soft, t.header, t.grand, t.btnId);
     }
 
+    function selectBillFont(key) {
+      const f = BILL_FONTS[key] || BILL_FONTS.atkinson;
+      document.documentElement.style.setProperty("--bill-font", f.stack);
+      ["fontAtkinsonBtn", "fontJakartaBtn"].forEach(id => {
+        document.getElementById(id).classList.toggle("active", id === f.btnId);
+      });
+      localStorage.setItem("bill_font_key", key);
+    }
+
     document.getElementById("customColorPicker").addEventListener("input", (e) => {
       const hex = e.target.value;
       applyThemeColors("#334155", hex, hex, hex, null);
     });
 
-    // Restore saved color theme if user picked one earlier
-    (function restoreSavedTheme() {
+    (function restoreSavedStyle() {
       try {
         const saved = JSON.parse(localStorage.getItem("bill_theme_cfg") || "null");
         if (saved && saved.soft) {
           applyThemeColors(saved.accent, saved.soft, saved.header, saved.grand, saved.activeBtnId || null);
+        }
+        const savedFont = localStorage.getItem("bill_font_key");
+        if (savedFont && BILL_FONTS[savedFont]) {
+          selectBillFont(savedFont);
         }
       } catch (e) {}
     })();
@@ -982,7 +1040,7 @@
       if (e.key === "Enter") checkPin();
     });
 
-    // Initialize Month Picker & 1st Date (Default: 01/12/2026) — does NOT auto-change color
+    // Initialize Month Picker & 1st Date (Default: 01/12/2026)
     const monthPickerEl = document.getElementById("monthPicker");
     const dateInputEl = document.getElementById("dateInput");
     monthPickerEl.value = "2026-12";
@@ -1012,10 +1070,12 @@
       document.getElementById("panelSummary").style.display = tab === "summary" ? "block" : "none";
       document.getElementById("panelTracker").style.display = tab === "tracker" ? "block" : "none";
       document.getElementById("panelRooms").style.display = tab === "rooms" ? "block" : "none";
+      document.getElementById("panelStyle").style.display = tab === "style" ? "block" : "none";
 
       document.getElementById("tabSummaryBtn").classList.toggle("active", tab === "summary");
       document.getElementById("tabTrackerBtn").classList.toggle("active", tab === "tracker");
       document.getElementById("tabRoomsBtn").classList.toggle("active", tab === "rooms");
+      document.getElementById("tabStyleBtn").classList.toggle("active", tab === "style");
 
       if (tab === "summary") fetchMonthlySummary();
       if (tab === "rooms") renderManageRoomsList();
