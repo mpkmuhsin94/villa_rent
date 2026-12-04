@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilal Kasi — Villa Rent & Utility Billing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --brand: #1e40af;
+      --brand-soft: #eff6ff;
+      --accent: #2563eb;
+      --ok: #059669;
+      --wa: #16a34a;
+      --line: #cbd5e1;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; font-family: 'Anek Latin', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--ink); padding: 16px 12px 40px; }
+    .wrap { max-width: 580px; margin: 0 auto; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+    h2, h3 { margin: 0; font-size: 1.12rem; font-weight: 700; }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--brand-soft);
+      color: var(--brand);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .field { margin-bottom: 10px; }
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--ink);
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    input[readonly] { background: #f8fafc; font-weight: 700; color: var(--brand); }
+
+    button {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s, opacity 0.15s;
+    }
+    button:active { transform: scale(0.99); }
+    .btn-primary { background: var(--accent); color: #fff; margin-top: 6px; }
+    .btn-secondary { background: #0f172a; color: #fff; margin-top: 8px; }
+    .btn-wa { background: var(--wa); color: #fff; margin-top: 12px; }
+    .btn-img { background: var(--ok); color: #fff; }
+    .btn-print { background: #fff; color: var(--ink); border: 1.5px solid var(--ink); }
+    .btn-pay { background: var(--brand); color: #fff; padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-view { background: #e2e8f0; color: var(--ink); padding: 5px 8px; font-size: 0.75rem; border-radius: 7px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+
+    /* Modern Bill Template */
+    #billBox {
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .bill-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, #dbeafe 0%, #eff6ff 50%, #dbeafe 100%);
+      border-bottom: 1.5px solid #0f172a;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .ar-text { font-family: 'Noto Naskh Arabic', serif; font-size: 0.92rem; }
+
+    .bill-meta {
+      display: grid;
+      grid-template-columns: 1.15fr 1.55fr;
+      border-bottom: 1.5px solid #0f172a;
+    }
+    .bill-meta-left {
+      border-right: 1.5px solid #0f172a;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: #f8fafc;
+    }
+    .meta-row:first-child { border-bottom: 1px solid #0f172a; }
+    .bill-meta-right {
+      background: #1d4ed8;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .table-scroll { overflow-x: auto; }
+    table.btable, table.rtable, table.htable {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+    table.btable th, table.btable td, table.rtable th, table.rtable td, table.htable th, table.htable td {
+      border: 1px solid #0f172a;
+      padding: 7px 5px;
+    }
+    table.btable th, table.rtable th, table.htable th {
+      background: #f1f5f9;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+    .col-item {
+      text-align: left !important;
+      padding-left: 10px !important;
+      font-weight: 700;
+      color: #1e3a8a;
+      background: #fafcff;
+    }
+    .row-grand td {
+      background: #e0e7ff;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+      border-top: 2px solid #0f172a;
+    }
+    .due { color: #dc2626; font-weight: 700; }
+    .paid-ok { color: #059669; font-weight: 700; }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--brand);
+      list-style: none;
+    }
+
+    @media print {
+      body { padding: 0; background: #fff; }
+      body * { visibility: hidden; }
+      #billBox, #billBox * { visibility: visible; }
+      #billBox { position: fixed; left: 0; top: 0; width: 100%; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Bill Generator Form -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Villa Rent & Utility Billing</h2>
+        <span class="badge">0.32 AED / Unit</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Villa No</label>
+          <select id="villaSelect"></select>
+        </div>
+        <div class="field">
+          <label>Room No</label>
+          <select id="roomSelect"></select>
+        </div>
+        <div class="field">
+          <label>Bill Date</label>
+          <input type="text" id="dateInput" value="04/12/2026" />
+        </div>
+        <div class="field">
+          <label>Monthly Rent (AED)</label>
+          <input type="number" id="rentInput" value="1250" />
+        </div>
+        <div class="field">
+          <label>Old Reading (Auto from Sheet)</label>
+          <input type="number" id="oldReading" value="0" />
+        </div>
+        <div class="field">
+          <label>New Reading</label>
+          <input type="number" id="newReading" placeholder="Enter meter reading" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Electricity Calculation</label>
+        <input type="text" id="elecCalc" readonly value="0 units = 0 AED" />
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label>Water (Optional)</label>
+          <input type="number" id="waterInput" value="0" />
+        </div>
+        <div class="field">
+          <label>WiFi (Optional)</label>
+          <input type="number" id="wifiInput" value="0" />
+        </div>
+        <div class="field">
+          <label>Old Balance (Optional)</label>
+          <input type="number" id="oldBalInput" value="0" />
+        </div>
+      </div>
+
+      <button class="btn-primary" id="saveBillBtn">Save Bill & Update Next Old Reading</button>
+    </div>
+
+    <!-- Add New Villa / Room Card -->
+    <div class="card">
+      <details>
+        <summary>+ Add New Villa or Room</summary>
+        <div style="margin-top: 12px;">
+          <div class="grid-2">
+            <div class="field">
+              <label>New Villa No</label>
+              <input type="text" id="newVillaNo" placeholder="e.g. 47 or 94" />
+            </div>
+            <div class="field">
+              <label>New Room No</label>
+              <input type="text" id="newRoomNo" placeholder="e.g. 2" />
+            </div>
+            <div class="field">
+              <label>Base Rent (AED)</label>
+              <input type="number" id="newBaseRent" placeholder="1400" />
+            </div>
+            <div class="field">
+              <label>Starting Meter Reading</label>
+              <input type="number" id="newStartReading" value="0" />
+            </div>
+            <div class="field">
+              <label>Default WiFi (AED)</label>
+              <input type="number" id="newDefaultWifi" value="0" />
+            </div>
+            <div class="field">
+              <label>Default Water (AED)</label>
+              <input type="number" id="newDefaultWater" value="0" />
+            </div>
+          </div>
+          <button class="btn-secondary" id="addRoomBtn">Add Room to Sheet</button>
+        </div>
+      </details>
+    </div>
+
+    <!-- Live Bill Preview -->
+    <div class="card">
+      <div id="billBox">
+        <div class="bill-topbar">
+          <span>Bilal Kasi</span>
+          <span>✦ RENT + ELECTRICITY ✦</span>
+          <span class="ar-text">بلال كاسي</span>
+        </div>
+
+        <div class="bill-meta">
+          <div class="bill-meta-left">
+            <div class="meta-row"><span>Villa no.</span><span id="pVilla">-</span></div>
+            <div class="meta-row"><span>Room No.</span><span id="pRoom">-</span></div>
+          </div>
+          <div class="bill-meta-right">
+            Date : <span id="pDate">04/12/2026</span>
+          </div>
+        </div>
+
+        <table class="btable">
+          <thead>
+            <tr>
+              <th style="width: 32%;">ITEM</th>
+              <th style="width: 17%;">NEW</th>
+              <th style="width: 17%;">OLD</th>
+              <th style="width: 14%;">UNIT</th>
+              <th style="width: 20%;">AMOUNT</th>
+            </tr>
+          </thead>
+          <tbody id="billRowsBody"></tbody>
+        </table>
+      </div>
+
+      <button class="btn-wa" id="waShareBtn">Share Bill on WhatsApp</button>
+      <div class="btn-row">
+        <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+        <button class="btn-img" id="saveImgBtn">Save as Image</button>
+      </div>
+    </div>
+
+    <!-- Monthly Bill History per Selected Room -->
+    <div class="card">
+      <div class="card-head">
+        <h3>Monthly Bill History</h3>
+        <span class="badge" id="historyRoomBadge">Villa — / Room —</span>
+      </div>
+      <div class="table-scroll">
+        <table class="htable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Reading (Old→New)</th>
+              <th>Units</th>
+              <th>Elec</th>
+              <th>Rent</th>
+              <th>Total</th>
+              <th>View</th>
+            </tr>
+          </thead>
+          <tbody id="historyRows">
+            <tr><td colspan="7">Select a room to view past bills.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Room-wise Balance Tracker -->
+    <div class="card">
+      <div class="card-head">
+        <h3>Room-wise Balance Tracker</h3>
+        <span class="badge">Live Ledger</span>
+      </div>
+      <table class="rtable">
+        <thead>
+          <tr>
+            <th>Villa / Room</th>
+            <th>Billed</th>
+            <th>Paid</th>
+            <th>Balance</th>
+            <th>Pay</th>
+          </tr>
+        </thead>
+        <tbody id="balanceRows">
+          <tr><td colspan="5">Loading balance data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby0JW7VmAuquMbIIgvmTIyC_5Y4DcS2Vd-ZS58lQuozsiOAhrcRYErhZ3DdsWGXGvin/exec";
+    const UNIT_RATE = 0.32;
+
+    let rooms = [
+      { villa: "47", room: "1", rent: 1250, defaultWifi: 50, defaultWater: 0, lastReading: 14541 }
+    ];
+    let currentRoomHistory = [];
+
+    function getBillData() {
+      const villa = document.getElementById("villaSelect").value || "";
+      const room = document.getElementById("roomSelect").value || "";
+      const date = document.getElementById("dateInput").value || "";
+      const oldR = Number(document.getElementById("oldReading").value) || 0;
+      const newR = Number(document.getElementById("newReading").value) || 0;
+      const rent = Number(document.getElementById("rentInput").value) || 0;
+      const water = Number(document.getElementById("waterInput").value) || 0;
+      const wifi = Number(document.getElementById("wifiInput").value) || 0;
+      const oldBal = Number(document.getElementById("oldBalInput").value) || 0;
+
+      const hasMeter = newR > oldR;
+      const units = hasMeter ? (newR - oldR) : 0;
+      const elecAmt = hasMeter ? Math.round(units * UNIT_RATE) : 0;
+      const grandTotal = elecAmt + rent + water + wifi + oldBal;
+
+      return { villa, room, date, oldR, newR, hasMeter, units, elecAmt, rent, water, wifi, oldBal, grandTotal };
+    }
+
+    function renderBillPreview() {
+      const d = getBillData();
+      document.getElementById("elecCalc").value = `${d.units} units = ${d.elecAmt} AED`;
+      document.getElementById("pVilla").innerText = d.villa;
+      document.getElementById("pRoom").innerText = d.room;
+      document.getElementById("pDate").innerText = d.date;
+
+      let rowsHtml = "";
+
+      if (d.elecAmt > 0) {
+        rowsHtml += `
+          <tr>
+            <td class="col-item">ELECTRICITY</td>
+            <td>${d.newR}</td>
+            <td>${d.oldR}</td>
+            <td>${d.units}</td>
+            <td>${d.elecAmt}</td>
+          </tr>
+        `;
+      }
+
+      if (d.water > 0) {
+        rowsHtml += `
+          <tr>
+            <td class="col-item">WATER</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>${d.water}</td>
+          </tr>
+        `;
+      }
+
+      if (d.wifi > 0) {
+        rowsHtml += `
+          <tr>
+            <td class="col-item">WIFI</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>${d.wifi}</td>
+          </tr>
+        `;
+      }
+
+      rowsHtml += `
+        <tr>
+          <td class="col-item">MONTHLY RENT</td>
+          <td>${d.rent > 0 ? d.rent : ""}</td>
+          <td></td>
+          <td></td>
+          <td>${d.rent > 0 ? d.rent : ""}</td>
+        </tr>
+      `;
+
+      if (d.oldBal > 0) {
+        rowsHtml += `
+          <tr>
+            <td class="col-item">OLD BALANCE</td>
+            <td></td>
+            <td>${d.oldBal}</td>
+            <td></td>
+            <td>${d.oldBal}</td>
+          </tr>
+        `;
+      }
+
+      rowsHtml += `
+        <tr class="row-grand">
+          <td class="col-item" colspan="2">GRAND TOTAL</td>
+          <td colspan="3">AED : ${d.grandTotal}/-</td>
+        </tr>
+      `;
+
+      document.getElementById("billRowsBody").innerHTML = rowsHtml;
+    }
+
+    function populateVillaDropdown(preferredVilla = null, preferredRoom = null) {
+      const uniqueVillas = [...new Set(rooms.map(r => r.villa))];
+      const vSel = document.getElementById("villaSelect");
+      vSel.innerHTML = uniqueVillas.map(v => `<option value="${v}">Villa ${v}</option>`).join("");
+      if (preferredVilla && uniqueVillas.includes(preferredVilla)) {
+        vSel.value = preferredVilla;
+      }
+      populateRoomDropdown(preferredRoom);
+    }
+
+    function populateRoomDropdown(preferredRoom = null) {
+      const selectedVilla = document.getElementById("villaSelect").value;
+      const matchingRooms = rooms.filter(r => r.villa === selectedVilla);
+      const rSel = document.getElementById("roomSelect");
+      rSel.innerHTML = matchingRooms.map(r => `<option value="${r.room}">Room ${r.room}</option>`).join("");
+      if (preferredRoom && matchingRooms.some(r => r.room === preferredRoom)) {
+        rSel.value = preferredRoom;
+      }
+      syncRoomInputs();
+    }
+
+    function syncRoomInputs() {
+      const v = document.getElementById("villaSelect").value;
+      const r = document.getElementById("roomSelect").value;
+      const found = rooms.find(x => x.villa === v && x.room === r);
+      document.getElementById("historyRoomBadge").innerText = v && r ? `Villa ${v} / Room ${r}` : "Villa — / Room —";
+      if (found) {
+        document.getElementById("oldReading").value = found.lastReading || 0;
+        document.getElementById("newReading").value = "";
+        document.getElementById("rentInput").value = found.rent || 0;
+        document.getElementById("wifiInput").value = found.defaultWifi || 0;
+        document.getElementById("waterInput").value = found.defaultWater || 0;
+        document.getElementById("oldBalInput").value = 0;
+        renderBillPreview();
+      }
+      loadRoomHistory(v, r);
+    }
+
+    async function loadRoomHistory(villa, room) {
+      const tbody = document.getElementById("historyRows");
+      if (!villa || !room) {
+        tbody.innerHTML = `<tr><td colspan="7">Select a room to view past bills.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = `<tr><td colspan="7">Loading history...</td></tr>`;
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=getRoomHistory&villa=${encodeURIComponent(villa)}&room=${encodeURIComponent(room)}`);
+        const data = await res.json();
+        if (data.status === "success") {
+          currentRoomHistory = data.history || [];
+          renderHistoryTable(currentRoomHistory);
+        } else {
+          tbody.innerHTML = `<tr><td colspan="7">Could not load history.</td></tr>`;
+        }
+      } catch (err) {
+        console.error(err);
+        tbody.innerHTML = `<tr><td colspan="7">Error loading history.</td></tr>`;
+      }
+    }
+
+    function renderHistoryTable(list) {
+      const tbody = document.getElementById("historyRows");
+      if (!list || list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7">No past bills found for this room.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((item, idx) => {
+        const readingText = item.units > 0 ? `${item.oldReading}→${item.newReading}` : "-";
+        return `
+          <tr>
+            <td><strong>${item.month || "-"}</strong></td>
+            <td>${readingText}</td>
+            <td>${item.units > 0 ? item.units : "-"}</td>
+            <td>${item.electric > 0 ? item.electric : "-"}</td>
+            <td>${item.rent}</td>
+            <td><strong>${item.grandTotal}</strong></td>
+            <td><button class="btn-view" onclick="loadHistoryBill(${idx})">Load</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function loadHistoryBill(index) {
+      const item = currentRoomHistory[index];
+      if (!item) return;
+      document.getElementById("dateInput").value = item.month;
+      document.getElementById("oldReading").value = item.oldReading;
+      document.getElementById("newReading").value = item.newReading > 0 ? item.newReading : "";
+      document.getElementById("rentInput").value = item.rent;
+      document.getElementById("waterInput").value = item.water;
+      document.getElementById("wifiInput").value = item.wifi;
+      document.getElementById("oldBalInput").value = item.oldBal;
+      renderBillPreview();
+      document.getElementById("billBox").scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function loadFromSheet(keepVilla = null, keepRoom = null) {
+      try {
+        const [roomsResp, balResp] = await Promise.all([
+          fetch(`${SCRIPT_URL}?action=getRooms`),
+          fetch(`${SCRIPT_URL}?action=getBalanceSummary`)
+        ]);
+        const roomsJson = await roomsResp.json();
+        const balJson = await balResp.json();
+
+        if (roomsJson.status === "success" && roomsJson.rooms.length > 0) {
+          rooms = roomsJson.rooms;
+        }
+        populateVillaDropdown(keepVilla, keepRoom);
+
+        if (balJson.status === "success") {
+          renderBalances(balJson.summary);
+        }
+      } catch (err) {
+        console.error(err);
+        populateVillaDropdown(keepVilla, keepRoom);
+        document.getElementById("balanceRows").innerHTML = `<tr><td colspan="5">Check Apps Script deployment permissions (Anyone).</td></tr>`;
+      }
+    }
+
+    function renderBalances(list) {
+      const tbody = document.getElementById("balanceRows");
+      if (!list || list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5">No records yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(item => `
+        <tr>
+          <td><strong>V${item.villa} / R${item.room}</strong></td>
+          <td>${item.billed}</td>
+          <td>${item.paid}</td>
+          <td class="${item.balance > 0 ? "due" : "paid-ok"}">${item.balance} AED</td>
+          <td><button class="btn-pay" onclick="recordPayment('${item.villa}', '${item.room}', ${item.balance})">+ Pay</button></td>
+        </tr>
+      `).join("");
+    }
+
+    async function recordPayment(villa, room, bal) {
+      const val = prompt(`Enter payment received (AED) for Villa ${villa} - Room ${room}\nCurrent Balance: ${bal} AED`, bal > 0 ? bal : "");
+      if (val === null) return;
+      const paidAmount = Number(val);
+      if (!paidAmount || paidAmount <= 0) {
+        alert("Please enter a valid amount.");
+        return;
+      }
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "recordPayment",
+            villa,
+            room,
+            month: document.getElementById("dateInput").value,
+            paidAmount
+          })
+        });
+        const out = await res.json();
+        if (out.status === "success") {
+          alert("Payment updated in Google Sheet!");
+          loadFromSheet(villa, room);
+        } else {
+          alert(out.message);
+        }
+      } catch (e) {
+        alert("Failed to record payment: " + e.message);
+      }
+    }
+
+    document.getElementById("addRoomBtn").addEventListener("click", async () => {
+      const villa = document.getElementById("newVillaNo").value.trim();
+      const room = document.getElementById("newRoomNo").value.trim();
+      const rent = Number(document.getElementById("newBaseRent").value) || 0;
+      const lastReading = Number(document.getElementById("newStartReading").value) || 0;
+      const defaultWifi = Number(document.getElementById("newDefaultWifi").value) || 0;
+      const defaultWater = Number(document.getElementById("newDefaultWater").value) || 0;
+
+      if (!villa || !room) {
+        alert("Please enter both Villa No and Room No.");
+        return;
+      }
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "addRoom",
+            villa,
+            room,
+            rent,
+            defaultWifi,
+            defaultWater,
+            lastReading
+          })
+        });
+        const out = await res.json();
+        if (out.status === "success") {
+          document.getElementById("newVillaNo").value = "";
+          document.getElementById("newRoomNo").value = "";
+          document.getElementById("newBaseRent").value = "";
+          document.getElementById("newDefaultWifi").value = "0";
+          document.getElementById("newDefaultWater").value = "0";
+          document.getElementById("newStartReading").value = "0";
+          alert("New Villa/Room added to Google Sheet!");
+          loadFromSheet(villa, room);
+        } else {
+          alert(out.message);
+        }
+      } catch (e) {
+        alert("Error adding room: " + e.message);
+      }
+    });
+
+    document.getElementById("saveBillBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("saveBillBtn");
+      btn.disabled = true;
+      btn.innerText = "Saving...";
+
+      const d = getBillData();
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            villa: d.villa,
+            room: d.room,
+            month: d.date,
+            oldReading: d.oldR,
+            newReading: d.newR,
+            rent: d.rent,
+            water: d.water,
+            wifi: d.wifi,
+            oldBal: d.oldBal
+          })
+        });
+        const out = await res.json();
+        if (out.status === "success") {
+          alert(`Saved! Total: ${out.bill.grandTotal} AED.`);
+          loadFromSheet(d.villa, d.room);
+        } else {
+          alert("Error: " + out.message);
+        }
+      } catch (e) {
+        alert("Failed to save bill: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Save Bill & Update Next Old Reading";
+      }
+    });
+
+    document.getElementById("waShareBtn").addEventListener("click", () => {
+      const d = getBillData();
+      const lines = [
+        `*Bilal Kasi | بلال كاسي*`,
+        `*RENT + ELECTRICITY BILL*`,
+        `Villa No: *${d.villa}* | Room No: *${d.room}*`,
+        `Date: *${d.date}*`,
+        `----------------------`
+      ];
+      if (d.elecAmt > 0) lines.push(`Electricity (${d.units}u): *${d.elecAmt} AED*`);
+      if (d.water > 0) lines.push(`Water: *${d.water} AED*`);
+      if (d.wifi > 0) lines.push(`WiFi: *${d.wifi} AED*`);
+      lines.push(`Monthly Rent: *${d.rent} AED*`);
+      if (d.oldBal > 0) lines.push(`Old Balance: *${d.oldBal} AED*`);
+      lines.push(`----------------------`);
+      lines.push(`*GRAND TOTAL: AED ${d.grandTotal}/-*`);
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+    });
+
+    document.getElementById("saveImgBtn").addEventListener("click", async () => {
+      const d = getBillData();
+      const box = document.getElementById("billBox");
+      const safeDate = d.date.replace(/\//g, "-");
+      const canvas = await html2canvas(box, { scale: 2, backgroundColor: "#ffffff" });
+      const link = document.createElement("a");
+      link.download = `BilalKasi_V${d.villa}_R${d.room}_${safeDate}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+
+    document.getElementById("villaSelect").addEventListener("change", () => populateRoomDropdown());
+    document.getElementById("roomSelect").addEventListener("change", syncRoomInputs);
+    ["dateInput", "oldReading", "newReading", "rentInput", "waterInput", "wifiInput", "oldBalInput"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderBillPreview);
+    });
+
+    loadFromSheet();
+  </script>
+</body>
+</html>
