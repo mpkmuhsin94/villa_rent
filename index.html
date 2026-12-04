@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1e3a8a" />
   <title>Bilal Kasi — Villa Rent & Utility Billing</title>
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     :root {
       --bg: #f1f5f9;
       --surface: #ffffff;
       --ink: #0f172a;
-      --muted: #475569;
+      --muted: #334155;
       --brand: #1e3a8a;
       --brand-soft: #f1f5f9;
       --accent: #1d4ed8;
@@ -21,8 +21,14 @@
       --danger: #b91c1c;
       --line: #cbd5e1;
       --radius: 14px;
+
+      /* Monthly theme variables (updated automatically by selected month) */
+      --m-accent: #0369a1;
+      --m-soft: #e0f2fe;
+      --m-header: #f0f9ff;
+      --m-grand: #e0f2fe;
     }
-    * { box-sizing: border-box; font-family: 'Anek Latin', sans-serif; }
+    * { box-sizing: border-box; font-family: 'Atkinson Hyperlegible', 'Anek Latin', sans-serif; }
     html, body {
       margin: 0;
       padding: 0;
@@ -31,7 +37,7 @@
       overflow-x: hidden;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.35;
+      line-height: 1.4;
     }
     body { padding: 16px 12px 56px; }
     .wrap { width: 100%; max-width: 780px; margin: 0 auto; overflow-x: hidden; }
@@ -56,9 +62,9 @@
       text-align: center;
       border: 1px solid var(--line);
     }
-    .lock-box h2 { margin: 0 0 6px; font-size: clamp(1.2rem, 4.5vw, 1.4rem); font-weight: 800; line-height: 1.3; }
-    .lock-box p { margin: 0 0 16px; font-size: clamp(0.88rem, 3.5vw, 0.98rem); color: var(--muted); }
-    .lock-err { color: var(--danger); font-size: 0.85rem; font-weight: 700; min-height: 20px; margin-top: 8px; }
+    .lock-box h2 { margin: 0 0 6px; font-size: clamp(1.3rem, 4.8vw, 1.5rem); font-weight: 700; line-height: 1.35; }
+    .lock-box p { margin: 0 0 16px; font-size: clamp(0.95rem, 3.6vw, 1.05rem); color: var(--muted); }
+    .lock-err { color: var(--danger); font-size: 0.92rem; font-weight: 700; min-height: 22px; margin-top: 8px; }
 
     /* Top Bar & Menu Drawer */
     .topbar {
@@ -73,8 +79,8 @@
       margin-bottom: 16px;
       width: 100%;
     }
-    .brand-title { font-weight: 800; font-size: clamp(1.05rem, 4vw, 1.2rem); color: var(--ink); line-height: 1.3; }
-    .brand-sub { font-size: clamp(0.8rem, 3.2vw, 0.9rem); color: var(--muted); font-weight: 600; line-height: 1.35; }
+    .brand-title { font-weight: 700; font-size: clamp(1.12rem, 4.2vw, 1.32rem); color: var(--ink); line-height: 1.35; }
+    .brand-sub { font-size: clamp(0.86rem, 3.4vw, 0.98rem); color: var(--muted); font-weight: 700; line-height: 1.35; }
     .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .menu-btn {
       width: auto;
@@ -82,7 +88,7 @@
       background: var(--brand);
       color: #fff;
       border-radius: 10px;
-      font-size: clamp(0.86rem, 3.4vw, 0.96rem);
+      font-size: clamp(0.92rem, 3.6vw, 1.02rem);
       font-weight: 700;
     }
     .install-btn {
@@ -92,7 +98,7 @@
       color: var(--brand);
       border: 1px solid #93c5fd;
       border-radius: 10px;
-      font-size: clamp(0.82rem, 3.2vw, 0.9rem);
+      font-size: clamp(0.88rem, 3.4vw, 0.96rem);
       font-weight: 700;
     }
 
@@ -132,7 +138,7 @@
       padding: 8px 12px;
       background: #e2e8f0;
       color: var(--ink);
-      font-size: 0.84rem;
+      font-size: 0.9rem;
       font-weight: 700;
     }
     .logout-btn {
@@ -141,7 +147,7 @@
       background: #fef2f2;
       color: var(--danger);
       border: 1px solid #fecaca;
-      font-size: 0.84rem;
+      font-size: 0.9rem;
       font-weight: 700;
     }
     .tab-row {
@@ -154,7 +160,7 @@
       padding: 9px 6px;
       background: #e2e8f0;
       color: var(--ink);
-      font-size: clamp(0.82rem, 3.2vw, 0.92rem);
+      font-size: clamp(0.86rem, 3.4vw, 0.96rem);
       font-weight: 700;
     }
     .tab-btn.active {
@@ -180,14 +186,14 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    h2, h3 { margin: 0; font-size: clamp(1.12rem, 4.2vw, 1.3rem); font-weight: 800; line-height: 1.3; }
+    h2, h3 { margin: 0; font-size: clamp(1.2rem, 4.4vw, 1.4rem); font-weight: 700; line-height: 1.35; }
     .badge {
-      font-size: clamp(0.76rem, 3vw, 0.86rem);
+      font-size: clamp(0.82rem, 3.2vw, 0.92rem);
       font-weight: 700;
       background: var(--brand-soft);
       color: var(--brand);
       border: 1px solid #cbd5e1;
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -201,7 +207,7 @@
     .field { margin-bottom: 12px; min-width: 0; }
     label {
       display: block;
-      font-size: clamp(0.82rem, 3.2vw, 0.92rem);
+      font-size: clamp(0.88rem, 3.4vw, 0.98rem);
       font-weight: 700;
       color: var(--muted);
       margin-bottom: 5px;
@@ -214,14 +220,14 @@
       padding: 11px 12px;
       border: 1px solid var(--line);
       border-radius: 10px;
-      font-size: clamp(0.95rem, 3.6vw, 1.05rem);
-      font-weight: 600;
-      line-height: 1.35;
+      font-size: clamp(1rem, 3.8vw, 1.12rem);
+      font-weight: 700;
+      line-height: 1.4;
       background: #fff;
       color: var(--ink);
     }
     input:focus, select:focus { outline: none; border-color: var(--accent); }
-    input[readonly] { background: #f8fafc; font-weight: 800; color: var(--brand); }
+    input[readonly] { background: #f8fafc; font-weight: 700; color: var(--brand); }
 
     button {
       width: 100%;
@@ -229,9 +235,9 @@
       padding: 13px 16px;
       border: none;
       border-radius: 10px;
-      font-size: clamp(0.94rem, 3.6vw, 1.04rem);
+      font-size: clamp(0.98rem, 3.8vw, 1.08rem);
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.35;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -243,10 +249,10 @@
     .btn-wa { background: var(--wa); color: #fff; margin-top: 14px; }
     .btn-img { background: var(--ok); color: #fff; }
     .btn-print { background: #fff; color: var(--ink); border: 1.5px solid var(--ink); }
-    .btn-pay { background: var(--brand); color: #fff; padding: 6px 10px; font-size: 0.82rem; border-radius: 7px; width: auto; }
-    .btn-view { background: #f1f5f9; color: var(--ink); border: 1px solid var(--line); padding: 5px 8px; font-size: 0.8rem; border-radius: 7px; width: auto; }
-    .btn-edit { background: #eff6ff; color: var(--brand); border: 1px solid #bfdbfe; padding: 5px 7px; font-size: 0.78rem; border-radius: 7px; width: auto; }
-    .btn-del { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; padding: 5px 7px; font-size: 0.78rem; border-radius: 7px; width: auto; }
+    .btn-pay { background: var(--brand); color: #fff; padding: 6px 10px; font-size: 0.86rem; border-radius: 7px; width: auto; }
+    .btn-view { background: #f1f5f9; color: var(--ink); border: 1px solid var(--line); padding: 5px 9px; font-size: 0.84rem; border-radius: 7px; width: auto; }
+    .btn-edit { background: #eff6ff; color: var(--brand); border: 1px solid #bfdbfe; padding: 5px 8px; font-size: 0.82rem; border-radius: 7px; width: auto; }
+    .btn-del { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; padding: 5px 8px; font-size: 0.82rem; border-radius: 7px; width: auto; }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 
     /* Summary Grid */
@@ -263,10 +269,10 @@
       padding: 10px;
     }
     .sum-box.full { grid-column: span 2; background: #eff6ff; border-color: #bfdbfe; }
-    .sum-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
-    .sum-val { font-size: clamp(1rem, 3.8vw, 1.15rem); font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .sum-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    .sum-val { font-size: clamp(1.06rem, 4vw, 1.22rem); font-weight: 700; color: var(--ink); margin-top: 2px; }
 
-    /* First-Image Formal Bill Card (Clean, balanced proportions + Bold amounts) */
+    /* Senior-Citizen-Friendly Tall Font + Monthly Light Theme Bill Card */
     #billBox {
       background: #ffffff;
       border: 1.5px solid #334155;
@@ -278,7 +284,7 @@
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
     }
     .bill-frame {
-      border: 1.8px solid #1e293b;
+      border: 1.8px solid var(--m-accent);
       border-radius: 8px;
       overflow: hidden;
       background: #ffffff;
@@ -289,33 +295,33 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      background: #f8fafc;
-      border-bottom: 1.8px solid #1e293b;
-      padding: 8px 14px;
-      color: #1e293b;
+      background: var(--m-header);
+      border-bottom: 1.8px solid var(--m-accent);
+      padding: 9px 14px;
+      color: #0f172a;
     }
     .mini-brand {
-      font-size: clamp(0.74rem, 2.8vw, 0.85rem);
+      font-size: clamp(0.8rem, 3vw, 0.92rem);
       font-weight: 700;
-      color: #475569;
-      line-height: 1.35;
+      color: #334155;
+      line-height: 1.4;
       white-space: nowrap;
     }
     .mini-brand-ar {
       font-family: 'Noto Naskh Arabic', serif;
-      font-size: clamp(0.78rem, 3vw, 0.9rem);
+      font-size: clamp(0.84rem, 3.2vw, 0.96rem);
       font-weight: 700;
-      color: #475569;
-      line-height: 1.35;
+      color: #334155;
+      line-height: 1.4;
       white-space: nowrap;
     }
     .banner-center {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: clamp(0.88rem, 3.4vw, 1.04rem);
-      font-weight: 800;
-      line-height: 1.35;
+      font-size: clamp(0.96rem, 3.8vw, 1.15rem);
+      font-weight: 700;
+      line-height: 1.4;
       color: #0f172a;
       white-space: nowrap;
     }
@@ -323,30 +329,30 @@
     .bill-meta {
       display: grid;
       grid-template-columns: 1.25fr 1.45fr;
-      border-bottom: 1.8px solid #1e293b;
-      min-height: 82px;
+      border-bottom: 1.8px solid var(--m-accent);
+      min-height: 88px;
       width: 100%;
     }
     .bill-meta-left {
-      border-right: 1.8px solid #1e293b;
+      border-right: 1.8px solid var(--m-accent);
       display: grid;
       grid-template-rows: 1fr 1fr;
       min-width: 0;
     }
     .meta-row {
       display: grid;
-      grid-template-columns: 46% 54%;
+      grid-template-columns: 45% 55%;
       align-items: center;
       background: #ffffff;
     }
     .meta-row:first-child { border-bottom: 1px solid #94a3b8; }
     .meta-lbl {
-      padding: 9px 10px;
-      font-weight: 800;
-      font-size: clamp(0.82rem, 3.2vw, 0.96rem);
-      line-height: 1.35;
-      color: #1e3a8a;
-      background: #f8fafc;
+      padding: 10px 10px;
+      font-weight: 700;
+      font-size: clamp(0.9rem, 3.5vw, 1.06rem);
+      line-height: 1.4;
+      color: var(--m-accent);
+      background: var(--m-header);
       border-right: 1px solid #cbd5e1;
       height: 100%;
       display: flex;
@@ -354,10 +360,10 @@
       white-space: nowrap;
     }
     .meta-val-center {
-      padding: 9px 8px;
-      font-weight: 800;
-      font-size: clamp(0.92rem, 3.6vw, 1.08rem);
-      line-height: 1.35;
+      padding: 10px 8px;
+      font-weight: 700;
+      font-size: clamp(1.02rem, 4vw, 1.2rem);
+      line-height: 1.4;
       color: #0f172a;
       text-align: center;
       display: flex;
@@ -365,17 +371,18 @@
       justify-content: center;
       white-space: nowrap;
     }
+    /* Light Date Box (replaces dark blue) */
     .bill-meta-right {
-      background: #1e3a8a;
-      color: #ffffff;
+      background: var(--m-soft);
+      color: #0f172a;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       padding: 12px 10px;
-      font-weight: 800;
-      font-size: clamp(0.88rem, 3.5vw, 1.06rem);
-      line-height: 1.35;
+      font-weight: 700;
+      font-size: clamp(0.98rem, 3.8vw, 1.18rem);
+      line-height: 1.4;
       white-space: nowrap;
       min-width: 0;
     }
@@ -386,19 +393,19 @@
       table-layout: fixed;
       border-collapse: collapse;
       text-align: center;
-      font-size: clamp(0.86rem, 3.4vw, 1rem);
-      line-height: 1.35;
+      font-size: clamp(0.96rem, 3.7vw, 1.14rem);
+      line-height: 1.42;
     }
     table.rtable, table.htable {
       width: 100%;
       border-collapse: collapse;
       text-align: center;
-      font-size: clamp(0.84rem, 3.2vw, 0.94rem);
-      line-height: 1.35;
+      font-size: clamp(0.88rem, 3.4vw, 1rem);
+      line-height: 1.4;
     }
     table.btable th, table.btable td {
       border: 1px solid #64748b;
-      padding: 11px 7px;
+      padding: 12px 8px;
       word-wrap: break-word;
     }
     table.rtable th, table.rtable td, table.htable th, table.htable td {
@@ -407,17 +414,17 @@
       word-wrap: break-word;
     }
     table.btable th, table.rtable th, table.htable th {
-      background: #f1f5f9;
+      background: var(--m-header);
       color: #0f172a;
-      font-weight: 800;
-      font-size: clamp(0.8rem, 3.1vw, 0.92rem);
-      line-height: 1.35;
+      font-weight: 700;
+      font-size: clamp(0.88rem, 3.4vw, 1.04rem);
+      line-height: 1.4;
     }
     .col-item {
       text-align: left !important;
       padding-left: 12px !important;
-      font-weight: 800;
-      color: #1e293b;
+      font-weight: 700;
+      color: #0f172a;
       background: #ffffff;
     }
     .item-flex {
@@ -426,25 +433,25 @@
       gap: 7px;
     }
     .amt-bold {
-      font-weight: 800 !important;
+      font-weight: 700 !important;
       color: #0f172a !important;
     }
     .ico {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
     }
     .row-grand td {
-      background: #f1f5f9;
-      font-weight: 800;
-      font-size: clamp(0.98rem, 3.9vw, 1.15rem);
-      line-height: 1.35;
+      background: var(--m-grand);
+      font-weight: 700;
+      font-size: clamp(1.08rem, 4.2vw, 1.28rem);
+      line-height: 1.42;
       color: #0f172a;
-      padding: 13px 9px;
-      border-top: 1.8px solid #1e293b;
+      padding: 14px 10px;
+      border-top: 1.8px solid var(--m-accent);
     }
     .note-box {
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       color: var(--muted);
       background: #f8fafc;
       border: 1px dashed var(--line);
@@ -655,7 +662,7 @@
           <select id="roomSelect"></select>
         </div>
         <div class="field">
-          <label>Select Month (Auto 1st Date)</label>
+          <label>Select Month (Auto Theme & 1st Date)</label>
           <input type="month" id="monthPicker" />
         </div>
         <div class="field">
@@ -699,7 +706,7 @@
       <button class="btn-primary" id="saveBillBtn">Save Bill & Update Next Old Reading</button>
     </div>
 
-    <!-- First-Image Formal Bill Card -->
+    <!-- Senior-Citizen-Friendly Formal Bill Card with Light Date Box & Monthly Color -->
     <div class="card">
       <div id="billBox">
         <div class="bill-frame">
@@ -726,7 +733,7 @@
               </div>
             </div>
             <div class="bill-meta-right">
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2">
                 <rect x="3" y="4" width="18" height="18" rx="2"/>
                 <line x1="16" y1="2" x2="16" y2="6"/>
                 <line x1="8" y1="2" x2="8" y2="6"/>
@@ -798,17 +805,42 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby0JW7VmAuquMbIIgvmTIyC_5Y4DcS2Vd-ZS58lQuozsiOAhrcRYErhZ3DdsWGXGvin/exec";
     const UNIT_RATE = 0.32;
     const APP_PIN = "1234";
-    const AUTO_LOGOUT_MS = 5 * 60 * 1000; // 5 minutes idle auto-logout
+    const AUTO_LOGOUT_MS = 5 * 60 * 1000;
+
+    // 12 light monthly themes so every month gets a distinct light color template
+    const MONTHLY_THEMES = {
+      "01": { accent: "#0369a1", soft: "#e0f2fe", header: "#f0f9ff", grand: "#e0f2fe" }, // Jan - Sky
+      "02": { accent: "#047857", soft: "#d1fae5", header: "#ecfdf5", grand: "#d1fae5" }, // Feb - Mint
+      "03": { accent: "#4338ca", soft: "#e0e7ff", header: "#eef2ff", grand: "#e0e7ff" }, // Mar - Indigo
+      "04": { accent: "#b45309", soft: "#fef3c7", header: "#fffbeb", grand: "#fef3c7" }, // Apr - Amber
+      "05": { accent: "#0f766e", soft: "#ccfbf1", header: "#f0fdfa", grand: "#ccfbf1" }, // May - Teal
+      "06": { accent: "#334155", soft: "#e2e8f0", header: "#f8fafc", grand: "#e2e8f0" }, // Jun - Slate
+      "07": { accent: "#be123c", soft: "#ffe4e6", header: "#fff1f2", grand: "#ffe4e6" }, // Jul - Rose
+      "08": { accent: "#4d7c0f", soft: "#ecfccb", header: "#f7fee7", grand: "#ecfccb" }, // Aug - Lime/Olive
+      "09": { accent: "#6d28d9", soft: "#ede9fe", header: "#f5f3ff", grand: "#ede9fe" }, // Sep - Violet
+      "10": { accent: "#0e7490", soft: "#cffafe", header: "#ecfeff", grand: "#cffafe" }, // Oct - Cyan
+      "11": { accent: "#c2410c", soft: "#ffedd5", header: "#fff7ed", grand: "#ffedd5" }, // Nov - Warm Peach
+      "12": { accent: "#1e40af", soft: "#dbeafe", header: "#eff6ff", grand: "#dbeafe" }  // Dec - Soft Blue
+    };
 
     let rooms = [
-      { villa: "47", room: "1", rent: 1250, defaultWifi: 50, defaultWater: 0, lastReading: 14541 }
+      { villa: "33", room: "1", rent: 1150, defaultWifi: 0, defaultWater: 0, lastReading: 42785 }
     ];
     let currentRoomHistory = [];
     let editingRoomKey = null;
     let idleTimer = null;
     let deferredInstallPrompt = null;
 
-    // Register dynamic PWA manifest so browsers can install as an app
+    function applyMonthlyTheme(monthStr) {
+      const theme = MONTHLY_THEMES[monthStr] || MONTHLY_THEMES["12"];
+      const root = document.documentElement;
+      root.style.setProperty("--m-accent", theme.accent);
+      root.style.setProperty("--m-soft", theme.soft);
+      root.style.setProperty("--m-header", theme.header);
+      root.style.setProperty("--m-grand", theme.grand);
+    }
+
+    // Dynamic PWA Manifest for Install as App
     (function setupManifest() {
       const manifest = {
         name: "Bilal Kasi Billing",
@@ -832,7 +864,6 @@
       document.head.appendChild(link);
     })();
 
-    // Install App handler
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
@@ -894,15 +925,26 @@
     const monthPickerEl = document.getElementById("monthPicker");
     const dateInputEl = document.getElementById("dateInput");
     monthPickerEl.value = "2026-12";
+    applyMonthlyTheme("12");
 
     function applyFirstDateFromMonthPicker() {
       const val = monthPickerEl.value;
       if (!val || !val.includes("-")) return;
       const [year, month] = val.split("-");
       dateInputEl.value = `01/${month}/${year}`;
+      applyMonthlyTheme(month);
       renderBillPreview();
     }
     monthPickerEl.addEventListener("change", applyFirstDateFromMonthPicker);
+
+    // Sync monthly theme when user edits dateInput manually too
+    dateInputEl.addEventListener("input", () => {
+      const parts = dateInputEl.value.split("/");
+      if (parts.length >= 2 && MONTHLY_THEMES[parts[1].padStart(2, "0")]) {
+        applyMonthlyTheme(parts[1].padStart(2, "0"));
+      }
+      renderBillPreview();
+    });
 
     // Menu Drawer
     function openMenu() {
@@ -948,12 +990,12 @@
     }
 
     const ICONS = {
-      elec: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
-      water: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
-      wifi: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>`,
-      rent: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
-      bal: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>`,
-      total: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#1e3a8a" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`
+      elec: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+      water: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
+      wifi: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2.2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>`,
+      rent: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+      bal: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>`,
+      total: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#1e3a8a" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`
     };
 
     function renderBillPreview() {
@@ -1365,7 +1407,6 @@
       }
     });
 
-    // Export identical 780px first-image layout on both Phone and Laptop
     async function captureBillCanvas() {
       const box = document.getElementById("billBox");
       return await html2canvas(box, {
@@ -1425,7 +1466,7 @@
 
     document.getElementById("villaSelect").addEventListener("change", () => populateRoomDropdown());
     document.getElementById("roomSelect").addEventListener("change", syncRoomInputs);
-    ["dateInput", "oldReading", "newReading", "rentInput", "waterInput", "wifiInput", "oldBalInput"].forEach(id => {
+    ["oldReading", "newReading", "rentInput", "waterInput", "wifiInput", "oldBalInput"].forEach(id => {
       document.getElementById(id).addEventListener("input", renderBillPreview);
     });
 
