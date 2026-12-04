@@ -22,11 +22,11 @@
       --line: #cbd5e1;
       --radius: 14px;
 
-      /* Monthly theme variables (updated automatically by selected month) */
-      --m-accent: #0369a1;
-      --m-soft: #e0f2fe;
-      --m-header: #f0f9ff;
-      --m-grand: #e0f2fe;
+      /* 3 rotating light color themes */
+      --m-accent: #4d7c0f;
+      --m-soft: #ecfccb;
+      --m-header: #f7fee7;
+      --m-grand: #ecfccb;
     }
     * { box-sizing: border-box; font-family: 'Atkinson Hyperlegible', 'Anek Latin', sans-serif; }
     html, body {
@@ -272,7 +272,7 @@
     .sum-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
     .sum-val { font-size: clamp(1.06rem, 4vw, 1.22rem); font-weight: 700; color: var(--ink); margin-top: 2px; }
 
-    /* Senior-Citizen-Friendly Tall Font + Monthly Light Theme Bill Card */
+    /* Formal Bill Card */
     #billBox {
       background: #ffffff;
       border: 1.5px solid #334155;
@@ -301,7 +301,7 @@
       color: #0f172a;
     }
     .mini-brand {
-      font-size: clamp(0.8rem, 3vw, 0.92rem);
+      font-size: clamp(0.82rem, 3vw, 0.94rem);
       font-weight: 700;
       color: #334155;
       line-height: 1.4;
@@ -309,7 +309,7 @@
     }
     .mini-brand-ar {
       font-family: 'Noto Naskh Arabic', serif;
-      font-size: clamp(0.84rem, 3.2vw, 0.96rem);
+      font-size: clamp(0.86rem, 3.2vw, 0.98rem);
       font-weight: 700;
       color: #334155;
       line-height: 1.4;
@@ -319,59 +319,40 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: clamp(0.96rem, 3.8vw, 1.15rem);
+      font-size: clamp(1rem, 3.8vw, 1.2rem);
       font-weight: 700;
       line-height: 1.4;
       color: #0f172a;
       white-space: nowrap;
     }
 
+    /* Single-Line Villa & Room + Large Light Date Box with Arabic */
     .bill-meta {
       display: grid;
-      grid-template-columns: 1.25fr 1.45fr;
+      grid-template-columns: 1.15fr 1.35fr;
       border-bottom: 1.8px solid var(--m-accent);
-      min-height: 88px;
+      min-height: 64px;
       width: 100%;
     }
     .bill-meta-left {
       border-right: 1.8px solid var(--m-accent);
-      display: grid;
-      grid-template-rows: 1fr 1fr;
-      min-width: 0;
-    }
-    .meta-row {
-      display: grid;
-      grid-template-columns: 45% 55%;
-      align-items: center;
-      background: #ffffff;
-    }
-    .meta-row:first-child { border-bottom: 1px solid #94a3b8; }
-    .meta-lbl {
-      padding: 10px 10px;
-      font-weight: 700;
-      font-size: clamp(0.9rem, 3.5vw, 1.06rem);
-      line-height: 1.4;
-      color: var(--m-accent);
       background: var(--m-header);
-      border-right: 1px solid #cbd5e1;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      white-space: nowrap;
-    }
-    .meta-val-center {
-      padding: 10px 8px;
-      font-weight: 700;
-      font-size: clamp(1.02rem, 4vw, 1.2rem);
-      line-height: 1.4;
-      color: #0f172a;
-      text-align: center;
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 12px;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: clamp(0.98rem, 3.7vw, 1.16rem);
+      line-height: 1.4;
+      color: #0f172a;
       white-space: nowrap;
+      min-width: 0;
     }
-    /* Light Date Box (replaces dark blue) */
+    .meta-sep {
+      color: var(--m-accent);
+      font-weight: 700;
+    }
     .bill-meta-right {
       background: var(--m-soft);
       color: #0f172a;
@@ -379,12 +360,18 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 10px;
+      padding: 12px 12px;
       font-weight: 700;
-      font-size: clamp(0.98rem, 3.8vw, 1.18rem);
+      font-size: clamp(1.06rem, 4.1vw, 1.3rem);
       line-height: 1.4;
       white-space: nowrap;
       min-width: 0;
+    }
+    .date-ar {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: clamp(0.98rem, 3.7vw, 1.16rem);
+      font-weight: 700;
+      color: #334155;
     }
 
     .table-scroll { width: 100%; overflow-x: auto; }
@@ -393,7 +380,7 @@
       table-layout: fixed;
       border-collapse: collapse;
       text-align: center;
-      font-size: clamp(0.96rem, 3.7vw, 1.14rem);
+      font-size: clamp(0.98rem, 3.8vw, 1.16rem);
       line-height: 1.42;
     }
     table.rtable, table.htable {
@@ -417,7 +404,7 @@
       background: var(--m-header);
       color: #0f172a;
       font-weight: 700;
-      font-size: clamp(0.88rem, 3.4vw, 1.04rem);
+      font-size: clamp(0.92rem, 3.5vw, 1.08rem);
       line-height: 1.4;
     }
     .col-item {
@@ -434,6 +421,7 @@
     }
     .amt-bold {
       font-weight: 700 !important;
+      font-size: clamp(1.08rem, 4.2vw, 1.32rem) !important;
       color: #0f172a !important;
     }
     .ico {
@@ -444,7 +432,7 @@
     .row-grand td {
       background: var(--m-grand);
       font-weight: 700;
-      font-size: clamp(1.08rem, 4.2vw, 1.28rem);
+      font-size: clamp(1.18rem, 4.6vw, 1.45rem);
       line-height: 1.42;
       color: #0f172a;
       padding: 14px 10px;
@@ -662,7 +650,7 @@
           <select id="roomSelect"></select>
         </div>
         <div class="field">
-          <label>Select Month (Auto Theme & 1st Date)</label>
+          <label>Select Month (Auto Color & 1st Date)</label>
           <input type="month" id="monthPicker" />
         </div>
         <div class="field">
@@ -690,11 +678,11 @@
 
       <div class="grid-3">
         <div class="field">
-          <label>Water (Optional)</label>
+          <label>Water</label>
           <input type="number" id="waterInput" value="0" />
         </div>
         <div class="field">
-          <label>WiFi (Optional)</label>
+          <label>WiFi</label>
           <input type="number" id="wifiInput" value="0" />
         </div>
         <div class="field">
@@ -706,7 +694,7 @@
       <button class="btn-primary" id="saveBillBtn">Save Bill & Update Next Old Reading</button>
     </div>
 
-    <!-- Senior-Citizen-Friendly Formal Bill Card with Light Date Box & Monthly Color -->
+    <!-- Formal Bill Card -->
     <div class="card">
       <div id="billBox">
         <div class="bill-frame">
@@ -723,14 +711,9 @@
 
           <div class="bill-meta">
             <div class="bill-meta-left">
-              <div class="meta-row">
-                <span class="meta-lbl">Villa no.</span>
-                <span class="meta-val-center" id="pVilla">-</span>
-              </div>
-              <div class="meta-row">
-                <span class="meta-lbl">Room No.</span>
-                <span class="meta-val-center" id="pRoom">-</span>
-              </div>
+              <span>Villa No : <strong id="pVilla">-</strong></span>
+              <span class="meta-sep">|</span>
+              <span>Room No : <strong id="pRoom">-</strong></span>
             </div>
             <div class="bill-meta-right">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2">
@@ -740,6 +723,7 @@
                 <line x1="3" y1="10" x2="21" y2="10"/>
               </svg>
               <span>Date : <span id="pDate">01/12/2026</span></span>
+              <span class="date-ar">/ التاريخ</span>
             </div>
           </div>
 
@@ -807,21 +791,12 @@
     const APP_PIN = "1234";
     const AUTO_LOGOUT_MS = 5 * 60 * 1000;
 
-    // 12 light monthly themes so every month gets a distinct light color template
-    const MONTHLY_THEMES = {
-      "01": { accent: "#0369a1", soft: "#e0f2fe", header: "#f0f9ff", grand: "#e0f2fe" }, // Jan - Sky
-      "02": { accent: "#047857", soft: "#d1fae5", header: "#ecfdf5", grand: "#d1fae5" }, // Feb - Mint
-      "03": { accent: "#4338ca", soft: "#e0e7ff", header: "#eef2ff", grand: "#e0e7ff" }, // Mar - Indigo
-      "04": { accent: "#b45309", soft: "#fef3c7", header: "#fffbeb", grand: "#fef3c7" }, // Apr - Amber
-      "05": { accent: "#0f766e", soft: "#ccfbf1", header: "#f0fdfa", grand: "#ccfbf1" }, // May - Teal
-      "06": { accent: "#334155", soft: "#e2e8f0", header: "#f8fafc", grand: "#e2e8f0" }, // Jun - Slate
-      "07": { accent: "#be123c", soft: "#ffe4e6", header: "#fff1f2", grand: "#ffe4e6" }, // Jul - Rose
-      "08": { accent: "#4d7c0f", soft: "#ecfccb", header: "#f7fee7", grand: "#ecfccb" }, // Aug - Lime/Olive
-      "09": { accent: "#6d28d9", soft: "#ede9fe", header: "#f5f3ff", grand: "#ede9fe" }, // Sep - Violet
-      "10": { accent: "#0e7490", soft: "#cffafe", header: "#ecfeff", grand: "#cffafe" }, // Oct - Cyan
-      "11": { accent: "#c2410c", soft: "#ffedd5", header: "#fff7ed", grand: "#ffedd5" }, // Nov - Warm Peach
-      "12": { accent: "#1e40af", soft: "#dbeafe", header: "#eff6ff", grand: "#dbeafe" }  // Dec - Soft Blue
-    };
+    // Only the 3 light color palettes from your sample screenshots, rotated by month
+    const THREE_COLOR_THEMES = [
+      { accent: "#4d7c0f", soft: "#ecfccb", header: "#f7fee7", grand: "#ecfccb" }, // Soft Lime
+      { accent: "#b45309", soft: "#fef3c7", header: "#fffbeb", grand: "#fef3c7" }, // Warm Cream / Amber
+      { accent: "#0369a1", soft: "#e0f2fe", header: "#f0f9ff", grand: "#e0f2fe" }  // Soft Sky Blue
+    ];
 
     let rooms = [
       { villa: "33", room: "1", rent: 1150, defaultWifi: 0, defaultWater: 0, lastReading: 42785 }
@@ -831,8 +806,10 @@
     let idleTimer = null;
     let deferredInstallPrompt = null;
 
-    function applyMonthlyTheme(monthStr) {
-      const theme = MONTHLY_THEMES[monthStr] || MONTHLY_THEMES["12"];
+    function applyMonthThemeByNumber(monthNum) {
+      const m = Number(monthNum) || 1;
+      const idx = (m - 1) % THREE_COLOR_THEMES.length;
+      const theme = THREE_COLOR_THEMES[idx];
       const root = document.documentElement;
       root.style.setProperty("--m-accent", theme.accent);
       root.style.setProperty("--m-soft", theme.soft);
@@ -925,23 +902,22 @@
     const monthPickerEl = document.getElementById("monthPicker");
     const dateInputEl = document.getElementById("dateInput");
     monthPickerEl.value = "2026-12";
-    applyMonthlyTheme("12");
+    applyMonthThemeByNumber(12);
 
     function applyFirstDateFromMonthPicker() {
       const val = monthPickerEl.value;
       if (!val || !val.includes("-")) return;
       const [year, month] = val.split("-");
       dateInputEl.value = `01/${month}/${year}`;
-      applyMonthlyTheme(month);
+      applyMonthThemeByNumber(month);
       renderBillPreview();
     }
     monthPickerEl.addEventListener("change", applyFirstDateFromMonthPicker);
 
-    // Sync monthly theme when user edits dateInput manually too
     dateInputEl.addEventListener("input", () => {
       const parts = dateInputEl.value.split("/");
-      if (parts.length >= 2 && MONTHLY_THEMES[parts[1].padStart(2, "0")]) {
-        applyMonthlyTheme(parts[1].padStart(2, "0"));
+      if (parts.length >= 2) {
+        applyMonthThemeByNumber(parts[1]);
       }
       renderBillPreview();
     });
@@ -1005,49 +981,38 @@
       document.getElementById("pRoom").innerText = d.room;
       document.getElementById("pDate").innerText = d.date;
 
-      let rowsHtml = "";
-      if (d.elecAmt > 0) {
-        rowsHtml += `
-          <tr>
-            <td class="col-item"><span class="item-flex">${ICONS.elec}<span>ELECTRICITY</span></span></td>
-            <td>${d.newR}</td>
-            <td>${d.oldR}</td>
-            <td>${d.units}</td>
-            <td class="amt-bold">${d.elecAmt}</td>
-          </tr>
-        `;
-      }
-      if (d.water > 0) {
-        rowsHtml += `
-          <tr>
-            <td class="col-item"><span class="item-flex">${ICONS.water}<span>WATER</span></span></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td class="amt-bold">${d.water}</td>
-          </tr>
-        `;
-      }
-      if (d.wifi > 0) {
-        rowsHtml += `
-          <tr>
-            <td class="col-item"><span class="item-flex">${ICONS.wifi}<span>WIFI</span></span></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td class="amt-bold">${d.wifi}</td>
-          </tr>
-        `;
-      }
-      rowsHtml += `
+      // Electricity, Water, WiFi, and Monthly Rent always appear (even when 0)
+      let rowsHtml = `
+        <tr>
+          <td class="col-item"><span class="item-flex">${ICONS.elec}<span>ELECTRICITY</span></span></td>
+          <td>${d.hasMeter ? d.newR : ""}</td>
+          <td>${d.hasMeter ? d.oldR : ""}</td>
+          <td>${d.units}</td>
+          <td class="amt-bold">${d.elecAmt}</td>
+        </tr>
+        <tr>
+          <td class="col-item"><span class="item-flex">${ICONS.water}<span>WATER</span></span></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td class="amt-bold">${d.water}</td>
+        </tr>
+        <tr>
+          <td class="col-item"><span class="item-flex">${ICONS.wifi}<span>WIFI</span></span></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td class="amt-bold">${d.wifi}</td>
+        </tr>
         <tr>
           <td class="col-item"><span class="item-flex">${ICONS.rent}<span>MONTHLY RENT</span></span></td>
           <td></td>
           <td></td>
           <td></td>
-          <td class="amt-bold">${d.rent > 0 ? d.rent : ""}</td>
+          <td class="amt-bold">${d.rent}</td>
         </tr>
       `;
+
       if (d.oldBal > 0) {
         rowsHtml += `
           <tr>
@@ -1059,6 +1024,7 @@
           </tr>
         `;
       }
+
       rowsHtml += `
         <tr class="row-grand">
           <td class="col-item" colspan="2"><span class="item-flex">${ICONS.total}<span>GRAND TOTAL</span></span></td>
@@ -1287,6 +1253,8 @@
       const item = currentRoomHistory[index];
       if (!item) return;
       dateInputEl.value = item.month;
+      const parts = item.month.split("/");
+      if (parts.length >= 2) applyMonthThemeByNumber(parts[1]);
       document.getElementById("oldReading").value = item.oldReading;
       document.getElementById("newReading").value = item.newReading > 0 ? item.newReading : "";
       document.getElementById("rentInput").value = item.rent;
